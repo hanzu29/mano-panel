@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mano Panel — Premium Gaming Tools</title>
+  <style>
+    :root{
+      --bg:#000000;
+      --card:#0f1724;
+      --muted:#9aa4b2;
+      --accent:#ff4d6d;
+      --green:#25D366;
+      --glass: rgba(255,255,255,0.04);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: var(--bg);
+      color: #e6eef6;
+    }
+    header{
+      background: rgba(0,0,0,0.9);
+      padding:18px 20px;
+      display:flex;align-items:center;gap:16px;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+    .logo {
+      width:46px;height:46px;border-radius:8px;
+      background: url('banner.jpg') center/cover no-repeat;
+    }
+    header h1{font-size:18px;margin:0}
+    header p{margin:0;color:var(--muted);font-size:13px}
+    .banner{
+      margin:18px 20px;height:220px;border-radius:12px;overflow:hidden;
+      display:flex;align-items:center;justify-content:center;text-align:center;
+      position:relative;
+      background:#111; /* black banner */
+    }
+    .banner::after{content:"";position:absolute;inset:0;background: rgba(0,0,0,0.55);}
+    .banner .text{position:relative;z-index:2;font-size:28px;font-weight:700;color:#fff}
+
+    .wrap{display:flex;gap:20px;padding:20px;flex-wrap:wrap}
+    .products, .cart{background:var(--card);border-radius:10px;padding:18px;flex:1 1 340px;min-width:280px}
+    .products h2, .cart h2{margin:0 0 12px 0;color:#fff}
+    .product{
+      display:flex;gap:12px;align-items:center;padding:12px;border-radius:8px;margin-bottom:12px;
+      background: var(--glass);
+    }
+    .product img{width:84px;height:84px;object-fit:cover;border-radius:8px}
+    .p-info{flex:1}
+    .p-info h3{margin:0;font-size:16px}
+    .p-info p{margin:6px 0 0 0;color:var(--muted);font-size:13px}
+    .p-action{text-align:right}
+    .btn{
+      display:inline-block;padding:8px 12px;border-radius:8px;background:var(--accent);color:white;border:none;cursor:pointer;font-weight:600;
+    }
+    #cart-list{list-style:none;padding:0;margin:0}
+    #cart-list li{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:8px;margin-bottom:8px;background:var(--glass)}
+    .remove-btn{background:transparent;border:1px solid rgba(255,255,255,0.2);color:#ff9aa2;padding:6px 8px;border-radius:6px;cursor:pointer}
+    .totals {margin-top:12px;padding:12px;border-radius:8px;background:rgba(255,255,255,0.02)}
+    .totals p{display:flex;justify-content:space-between;margin:6px 0;color:var(--muted)}
+
+    .payment-info{margin-top:12px;padding:12px;border-radius:8px;background:rgba(37,211,102,0.05);border-left:4px solid var(--green);color:#eafff0}
+    .whatsapp-btn{display:block;margin-top:12px;text-align:center;background:var(--green);color:#022a14;padding:12px;border-radius:8px;text-decoration:none;font-weight:700}
+
+    footer{margin:20px;color:var(--muted);text-align:center;font-size:13px}
+    footer p{margin:6px 0}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"></div>
+    <div>
+      <h1>Mano Panel</h1>
+      <p>FreeFire Gaming Panel — Buy & order via WhatsApp</p>
+    </div>
+  </header>
+
+  <div class="banner">
+    <div class="text">Mano Panel — Premium Gaming Tools</div>
+  </div>
+
+  <div class="wrap">
+    <!-- Products -->
+    <div class="products">
+      <h2>Android Panel</h2> <!-- 👈 yahan change kiya -->
+
+      <div class="product">
+        <img src="banner.jpg">
+        <div class="p-info">
+          <h3>Aimbot Only — 30 Days</h3>
+          <p>Access to aimbot features for 30 days.</p>
+        </div>
+        <div class="p-action">
+          <div style="color:var(--muted);font-size:13px">Rs. 1,500</div>
+          <button class="btn" onclick="addToCart('Aimbot Only — 30 Days',1500)">Add</button>
+        </div>
+      </div>
+
+      <div class="product">
+        <img src="banner.jpg">
+        <div class="p-info">
+          <h3>Aimbot + Location — 30 Days</h3>
+          <p>Aimbot with location features for 30 days.</p>
+        </div>
+        <div class="p-action">
+          <div style="color:var(--muted);font-size:13px">Rs. 2,000</div>
+          <button class="btn" onclick="addToCart('Aimbot + Location — 30 Days',2000)">Add</button>
+        </div>
+      </div>
+
+      <div class="product">
+        <img src="banner.jpg">
+        <div class="p-info">
+          <h3>Aimbot + Location — Lifetime</h3>
+          <p>Lifetime access to aimbot and location features.</p>
+        </div>
+        <div class="p-action">
+          <div style="color:var(--muted);font-size:13px">Rs. 3,000</div>
+          <button class="btn" onclick="addToCart('Aimbot + Location — Lifetime',3000)">Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cart -->
+    <div class="cart">
+      <h2>🛒 Cart</h2>
+      <ul id="cart-list"></ul>
+
+      <div class="totals">
+        <p><span>Total</span><strong>Rs. <span id="final-total">0</span></strong></p>
+      </div>
+
+      <div class="payment-info">
+        <div><strong>EasyPaisa Account:</strong> 0332-5254933</div>
+        <div><strong>Holder:</strong> Ume Kulsoom</div>
+      </div>
+
+      <a id="whatsapp-link" class="whatsapp-btn" target="_blank">📲 Place Your Panel Order</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>💳 EasyPaisa: <strong>0332-5254933</strong> — Holder: <strong>Ume Kulsoom</strong></p>
+    <p>📱 WhatsApp Orders: <strong>0332-5254933</strong></p>
+  </footer>
+
+  <script>
+    let cart = [];
+    let subtotal = 0;
+
+    function addToCart(name, price){
+      cart.push({name, price});
+      subtotal += price;
+      updateCart();
+    }
+    function removeFromCart(idx){
+      subtotal -= cart[idx].price;
+      cart.splice(idx,1);
+      updateCart();
+    }
+    function updateCart(){
+      const cartList=document.getElementById('cart-list');
+      const finalTotalEl=document.getElementById('final-total');
+      const whatsappLink=document.getElementById('whatsapp-link');
+      cartList.innerHTML='';
+      cart.forEach((item,idx)=>{
+        const li=document.createElement('li');
+        li.innerHTML=`<div><b>${item.name}</b><br><span style="color:#9aa4b2">Rs. ${item.price}</span></div>
+                      <button class="remove-btn" onclick="removeFromCart(${idx})">Remove</button>`;
+        cartList.appendChild(li);
+      });
+      finalTotalEl.textContent=subtotal;
+      let message="Hello Mano Panel! I want to order these panels:\n";
+      cart.forEach(item=>{message+=`- ${item.name} (Rs. ${item.price})\n`;});
+      message+=`\nTotal: Rs. ${subtotal}`;
+      message+=`\n\nI will pay on EasyPaisa:\nAccount: 0332-5254933\nHolder: Ume Kulsoom\nI will send proof here.`; 
+      whatsappLink.href=`https://wa.me/923325254933?text=${encodeURIComponent(message)}`;
+    }
+    updateCart();
+  </script>
+</body>
+</html>
+
